@@ -1,0 +1,4 @@
+config mdns_repeater 'main'
+	list interface 'br-lan.10'
+	list interface 'br-lan.15'
+	list interface 'br-lan.20'
