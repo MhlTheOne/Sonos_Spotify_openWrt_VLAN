@@ -1,0 +1,4 @@
+chain mangle_prerouting {
+	type filter hook prerouting priority mangle; policy accept;
+	ip daddr 239.255.255.250 udp dport 1900 ip ttl 1 counter ip ttl set 4 comment "Raise SSDP TTL for smcroute"
+}
