@@ -1,0 +1,7 @@
+/etc/smcroute.conf
+/etc/sysctl.d/99-sonos-igmpv2.conf
+/etc/nftables.d/10-sonos-ssdp-ttl.nft
+/usr/local/sbin/igmpv3-querier.py
+/etc/init.d/igmpv3-querier
+/usr/local/sbin/sonos-ssdp-bcast-relay.py
+/etc/init.d/sonos-ssdp-bcast-relay
