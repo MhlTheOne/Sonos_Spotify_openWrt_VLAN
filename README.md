@@ -100,7 +100,17 @@ cat /sys/class/net/br-lan/bridge/multicast_snooping  # expected: 0
 
 Downstream devices:
 - **TP-Link / managed switches:** Disable `IGMP Snooping` and `Report Message Suppression`.
-- **Additional OpenWrt APs/switches:** Ensure `IGMP Snooping`, `Client Isolation`, and `Multicast-to-Unicast` (`multicast_to_unicast`) are disabled.
+- **Additional OpenWrt APs/switches:** Ensure `IGMP Snooping`, `Client Isolation`, and `Multicast-to-Unicast` (`multicast_to_unicast`) are disabled, and verify no second mDNS reflector or IGMP querier is running on downstream APs.
+- **Disable OpenWrt Wi-Fi `multicast_to_unicast` (OpenWrt 25.12 defaults to `1` on wireless bridge ports):**
+  ```sh
+  grep -H . /sys/class/net/*/brport/multicast_to_unicast
+  cp -a /etc/config/wireless /etc/config/wireless.bak-mcast
+  # Set on each wifi-iface (adapt range to your number of SSIDs/radios):
+  for i in 0 1 2 3 4 5; do uci set wireless.wifinet$i.multicast_to_unicast='0'; done
+  uci commit wireless
+  # Apply live without disconnecting Wi-Fi clients:
+  for p in /sys/class/net/phy*-ap*/brport/multicast_to_unicast; do echo 0 > "$p"; done
+  ```
 - **Switches with fixed IGMP snooping (no toggle):** Leave as-is — Step 6 (`igmpv3-querier`) keeps them permanently populated.
 
 ---
